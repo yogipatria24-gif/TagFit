@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TagFit – Fashion dengan Panduan Scan</title>
+<style>
+:root{--bg:#faf8f5;--surf:#fff;--tx:#1d1b19;--mut:#6b655e;--ac:#e4572e;--bd:#e8e2da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161412;--surf:#211e1b;--tx:#f4efe9;--mut:#a69f96;--ac:#ff7a50;--bd:#38332e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161412;--surf:#211e1b;--tx:#f4efe9;--mut:#a69f96;--ac:#ff7a50;--bd:#38332e;color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--bd);z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--ac)}
+nav a{margin-right:18px;color:var(--mut);text-decoration:none;font-size:14px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:600}
+.btn.o{background:none;color:var(--tx);border:1px solid var(--bd)}
+.cartb{position:relative}
+.cartb span{background:var(--tx);color:var(--bg);border-radius:999px;padding:1px 7px;font-size:12px;margin-left:4px}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--ac);font-style:normal}
+.hero p{color:var(--mut);font-size:18px;margin:0 0 24px;max-width:480px}
+.hbox{background:var(--surf);border:1px solid var(--bd);border-radius:24px;padding:28px;text-align:center}
+.qr{display:block;width:150px;height:150px;margin:0 auto 12px;border-radius:8px}
+section{padding:40px 0}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:var(--mut);margin:0 0 24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:1px solid var(--bd);background:var(--surf);color:var(--tx);padding:8px 16px;border-radius:999px}
+.tabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.img{height:200px;display:flex;align-items:center;justify-content:center}
+.img svg{width:130px;height:130px}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info small{color:var(--mut)}.info h3{margin:0;font-size:16px}
+.price{font-weight:700;font-size:18px}
+.sizes{display:flex;gap:6px;margin:4px 0}
+.sizes button{border:1px solid var(--bd);background:none;color:var(--tx);border-radius:8px;padding:3px 9px;font-size:12px}
+.sizes button.on{background:var(--tx);color:var(--bg)}
+.info .btn{margin-top:auto;border-radius:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.step i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 4px}.step p{margin:0;color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:14px;text-align:center;margin-top:24px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg);z-index:10;transform:translateX(100%);transition:.25s;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+body.open #dr{transform:none}body.open #ov{display:block}
+#items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.it button{background:none;border:0;color:var(--ac)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:14px 0}
+#msg{color:var(--ac);font-size:14px;margin-top:8px}
+.promo{background:var(--ac);color:#fff;text-align:center;font-size:13px;padding:8px 12px;font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.fld{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);color:var(--tx);font:inherit;margin-bottom:8px}
+.tools .fld{width:auto;flex:1;min-width:160px;margin:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fc{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:20px}.fc h3{margin:0 0 4px;font-size:16px}.fc p{margin:0;color:var(--mut);font-size:14px}
+.tes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tc{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:20px}.tc p{margin:0 0 10px}.tc small{color:var(--mut)}
+details{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surf);border:1px solid var(--bd);font-size:14px}th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--bd)}th{background:var(--bd)}
+.nl{background:var(--tx);color:var(--bg);border-radius:24px;padding:32px;text-align:center}.nl h2{margin-bottom:6px}.nl p{margin:0 0 16px;opacity:.8}
+.nlf{display:flex;gap:8px;max-width:420px;margin:0 auto;flex-wrap:wrap}.nlf .fld{flex:1;margin:0;color:#1d1b19;background:#fff}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:left;margin-bottom:20px}.fcols h4{margin:0 0 8px;color:var(--tx)}.fcols p{margin:2px 0}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25a244;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:4}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:36px}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="promo">Gratis ongkir untuk belanja di atas Rp300.000 | Diskon 10% untuk pembelian pertama</div>
+<header><div class="w">
+<div class="logo">Tag<b>Fit</b></div>
+<nav><a href="#produk">Produk</a><a href="#cara">Cara Kerja</a><a href="#ukuran">Ukuran</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+<button class="btn o cartb" onclick="tg(true)">Keranjang<span id="cnt">0</span></button>
+</div></header>
+
+<main class="w">
+<div class="hero">
+<div>
+<h1>Baju keren, <em>langsung tahu</em> cara merawat dan padu padannya.</h1>
+<p>Setiap pembelian TagFit dikemas dalam box dengan barcode. Scan, dan dapatkan panduan perawatan serta ide mix and match untuk bajumu.</p>
+<a href="#produk"><button class="btn">Belanja Sekarang</button></a>
+</div>
+<div class="hbox"><a href="https://claude.ai/artifact/4i87YDQpP7XqDz9CnAVciF" target="_blank" rel="noopener" aria-label="Buka panduan TagFit"><svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM7 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM35 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM31 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM33 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM16 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z" fill="#000"/></svg></a><b>Contoh barcode di dalam box</b><br><small style="color:var(--mut)">Scan atau klik untuk melihat tips cuci, setrika, dan mix and match</small></div>
+</div>
+
+<section id="produk">
+<h2>Koleksi Baju</h2>
+<p class="sub">Untuk remaja hingga dewasa. Pilih ukuran lalu tambahkan ke keranjang.</p>
+<div class="tools"><input class="fld" id="q" placeholder="Cari baju..." oninput="grid()"><select class="fld" id="so" onchange="grid()"><option value="">Urutkan</option><option value="a">Harga termurah</option><option value="d">Harga termahal</option></select></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="cara">
+<h2>Kenapa TagFit?</h2>
+<p class="sub">Belanja baju jadi lebih mudah dan baju awet lebih lama.</p>
+<div class="steps">
+<div class="step"><i>1</i><h3>Pilih baju</h3><p>Pilih model dan ukuran favoritmu dari koleksi kami.</p></div>
+<div class="step"><i>2</i><h3>Terima box</h3><p>Bajumu datang dalam box dengan barcode khusus di dalamnya.</p></div>
+<div class="step"><i>3</i><h3>Scan barcode</h3><p>Lihat cara merawat baju agar warna dan bahan tetap awet.</p></div>
+<div class="step"><i>4</i><h3>Mix and match</h3><p>Dapatkan inspirasi padu padan outfit dari koleksi TagFit.</p></div>
+</div>
+</section>
+<section id="layanan">
+<div class="feat">
+<div class="fc"><h3>Gratis Ongkir</h3><p>Untuk pembelian di atas Rp300.000 ke seluruh Indonesia.</p></div>
+<div class="fc"><h3>Retur 7 Hari</h3><p>Salah ukuran? Tukar dengan ukuran lain, selama baju belum dicuci.</p></div>
+<div class="fc"><h3>Pembayaran Mudah</h3><p>Transfer bank, QRIS, e-wallet, dan bayar di tempat (COD).</p></div>
+<div class="fc"><h3>Pengiriman Cepat</h3><p>Dikirim lewat JNE, J&amp;T, atau SiCepat, diproses 1 hari kerja.</p></div>
+</div>
+</section>
+
+<section id="ukuran">
+<h2>Panduan Ukuran</h2>
+<p class="sub">Ukuran atasan dalam cm. Toleransi selisih 1 sampai 2 cm.</p>
+<div class="tw"><table><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th><th>Tinggi Badan</th></tr><tr><td>S</td><td>50</td><td>68</td><td>150-160</td></tr><tr><td>M</td><td>52</td><td>70</td><td>160-168</td></tr><tr><td>L</td><td>54</td><td>72</td><td>168-175</td></tr><tr><td>XL</td><td>56</td><td>74</td><td>175-185</td></tr></table></div>
+</section>
+
+<section id="testimoni">
+<h2>Kata Mereka</h2>
+<p class="sub">Ulasan dari pelanggan TagFit.</p>
+<div class="tes">
+<div class="tc"><p>Bahannya adem dan barcode di box-nya berguna banget, jadi tahu cara cuci yang benar.</p><small>Rina, Jakarta</small></div>
+<div class="tc"><p>Ide mix and match-nya membantu. Jaket bomber-nya cocok dipadukan dengan celana chino.</p><small>Dimas, Tangerang</small></div>
+<div class="tc"><p>Ukurannya sesuai tabel, pengiriman cepat, dan kemasannya rapi.</p><small>Salsa, Bandung</small></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Pertanyaan Umum</h2>
+<p class="sub">Jawaban singkat untuk hal yang sering ditanyakan.</p>
+<details><summary>Bagaimana cara memakai barcode di box?</summary><p>Buka kamera HP dan arahkan ke barcode di dalam box. Kamu akan diarahkan ke panduan cuci, setrika, dan mix and match.</p></details>
+<details><summary>Berapa lama pengiriman?</summary><p>Pesanan diproses 1 hari kerja. Estimasi tiba 2 sampai 5 hari tergantung kota tujuan.</p></details>
+<details><summary>Bagaimana jika ukuran tidak cocok?</summary><p>Hubungi kami maksimal 7 hari setelah barang diterima untuk menukar ukuran. Baju harus belum dicuci dan label masih lengkap.</p></details>
+<details><summary>Apa saja metode pembayarannya?</summary><p>Transfer bank, QRIS, e-wallet, dan COD untuk area tertentu.</p></details>
+</section>
+
+<section>
+<div class="nl"><h2>Dapatkan Promo Terbaru</h2><p>Daftar email untuk info koleksi baru dan diskon.</p><div class="nlf"><input class="fld" id="em" placeholder="Email kamu"><button class="btn" onclick="nl()">Daftar</button></div><p id="nlm" style="margin-top:12px"></p></div>
+</section>
+</main>
+
+<footer id="kontak"><div class="w"><div class="fcols"><div><h4>TagFit</h4><p>Fashion dengan panduan scan untuk remaja hingga dewasa.</p></div><div><h4>Kontak</h4><p>Instagram: @tagfit.id</p><p>HP / WhatsApp: <a href="https://wa.me/6285817545193" target="_blank" rel="noopener" style="color:inherit">0858-1754-5193</a></p><p>Email: halo@tagfit.id</p><p>Jam layanan: 09.00 - 20.00 WIB</p></div><div><h4>Bantuan</h4><p><a href="#ukuran" style="color:inherit">Panduan ukuran</a></p><p><a href="#faq" style="color:inherit">Pertanyaan umum</a></p><p>Retur 7 hari</p></div></div>&copy; 2026 TagFit. Semua hak dilindungi.</div></footer>
+
+<a class="wa" href="https://wa.me/6285817545193?text=Halo%20TagFit%2C%20saya%20mau%20tanya%20produk" target="_blank" rel="noopener">Chat WhatsApp</a>
+<div id="ov" onclick="tg(false)"></div>
+<aside id="dr">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Keranjang</h2><button class="btn o" onclick="tg(false)">Tutup</button></div>
+<div id="items"></div>
+<div class="tot"><span>Total</span><span id="tot">Rp0</span></div>
+<div id="fs" style="color:var(--mut);font-size:13px;margin-bottom:10px"></div>
+<input class="fld" id="nm" placeholder="Nama lengkap"><textarea class="fld" id="ad" rows="2" placeholder="Alamat pengiriman"></textarea><select class="fld" id="pm"><option>Transfer Bank</option><option>QRIS</option><option>E-Wallet</option><option>COD</option></select>
+<button class="btn" onclick="co()">Checkout</button>
+<div id="msg"></div>
+</aside>
+
+<script>
+var P=[
+{n:"Kaos Oversize Basic",c:"Atasan",p:119000,k:"t",col:"#e4572e",bg:"#fbe3da"},
+{n:"Kemeja Flannel Kotak",c:"Atasan",p:189000,k:"t",col:"#2e6fe4",bg:"#dde8fb"},
+{n:"Kaos Polo Classic",c:"Atasan",p:149000,k:"t",col:"#2a9d6f",bg:"#d9f1e6"},
+{n:"Kemeja Linen Putih",c:"Atasan",p:219000,k:"t",col:"#c9b99a",bg:"#f3eee3"},
+{n:"Hoodie Zip Charcoal",c:"Outerwear",p:279000,k:"j",col:"#3b3f46",bg:"#e3e5e8"},
+{n:"Jaket Bomber Olive",c:"Outerwear",p:329000,k:"j",col:"#6b7a3a",bg:"#e8ecd6"},
+{n:"Celana Chino Krem",c:"Celana",p:199000,k:"p",col:"#b8975f",bg:"#f4ead6"},
+{n:"Celana Jogger Hitam",c:"Celana",p:169000,k:"p",col:"#25272b",bg:"#e1e2e4"}
+];
+var S={
+t:'<path d="M30 14 14 28l10 14 8-5v50h36V37l8 5 10-14L70 14c-3 8-8 12-20 12S33 22 30 14z"/>',
+j:'<path d="M32 12 8 30l8 18 10-4v46h48V44l10 4 8-18L68 12 50 20 32 12z"/><path d="M50 20v66" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>',
+p:'<path d="M28 10h44l6 82H55L50 40l-5 52H22z"/>'
+};
+var cat="Semua",cart=[],sel={};
+function rp(n){return "Rp"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function tabs(){var h="";["Semua","Atasan","Outerwear","Celana"].forEach(function(c){h+='<button class="'+(c==cat?"on":"")+'" onclick="setC(\''+c+'\')">'+c+'</button>'});document.getElementById("tabs").innerHTML=h}
+function setC(c){cat=c;tabs();grid()}
+function grid(){var h="";var q=(document.getElementById("q")||{value:""}).value.toLowerCase(),so=(document.getElementById("so")||{value:""}).value;var idx=P.map(function(_,i){return i});if(so=="a")idx.sort(function(a,b){return P[a].p-P[b].p});if(so=="d")idx.sort(function(a,b){return P[b].p-P[a].p});idx.forEach(function(i){var x=P[i];if(cat!="Semua"&&x.c!=cat)return;if(q&&x.n.toLowerCase().indexOf(q)<0)return;var s=sel[i]||"M";
+h+='<div class="card"><div class="img" style="background:'+x.bg+'"><svg viewBox="0 0 100 100" fill="'+x.col+'">'+S[x.k]+'</svg></div><div class="info"><small>'+x.c+'</small><h3>'+x.n+'</h3><div class="price">'+rp(x.p)+'</div><div class="sizes">';
+["S","M","L","XL"].forEach(function(z){h+='<button class="'+(z==s?"on":"")+'" onclick="sz('+i+',\''+z+'\')">'+z+'</button>'});
+h+='</div><button class="btn" onclick="add('+i+')">Tambah ke Keranjang</button></div></div>'});
+document.getElementById("grid").innerHTML=h||'<p style="color:var(--mut)">Produk tidak ditemukan.</p>'}
+function sz(i,z){sel[i]=z;grid()}
+function add(i){var z=sel[i]||"M";var f=cart.filter(function(c){return c.i==i&&c.z==z})[0];if(f)f.q++;else cart.push({i:i,z:z,q:1});draw();tg(true)}
+function rm(k){cart.splice(k,1);draw()}
+function draw(){var h="",t=0,n=0;cart.forEach(function(c,k){var x=P[c.i];t+=x.p*c.q;n+=c.q;h+='<div class="it"><div><b>'+x.n+'</b><br><small>Ukuran '+c.z+' &times; '+c.q+'</small></div><div style="text-align:right">'+rp(x.p*c.q)+'<br><button onclick="rm('+k+')">Hapus</button></div></div>'});
+document.getElementById("items").innerHTML=h||'<p style="color:var(--mut)">Keranjang masih kosong.</p>';
+document.getElementById("tot").textContent=rp(t);document.getElementById("fs").textContent=t>=300000?"Selamat, kamu dapat gratis ongkir!":"Belanja "+rp(300000-t)+" lagi untuk gratis ongkir.";document.getElementById("cnt").textContent=n;document.getElementById("msg").textContent=""}
+function tg(o){document.body.classList.toggle("open",o)}
+function co(){var m=document.getElementById("msg");if(!cart.length){m.textContent="Keranjang masih kosong.";return}var a=document.getElementById("nm").value.trim(),b=document.getElementById("ad").value.trim();if(!a||!b){m.textContent="Isi nama dan alamat pengiriman dulu.";return}m.textContent="Terima kasih, "+a+"! Pesananmu dicatat dengan pembayaran "+document.getElementById("pm").value+". Kami akan menghubungimu untuk konfirmasi."}
+function nl(){var e=document.getElementById("em").value.trim();document.getElementById("nlm").textContent=e.indexOf("@")>0?"Terima kasih! Promo terbaru akan dikirim ke "+e+".":"Masukkan email yang valid."}
+tabs();grid();draw();
+</script>
+</body>
+</html>
